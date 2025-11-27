@@ -90,6 +90,7 @@ const AdminLogin = () => {
                     required
                     placeholder="admin@test.com"
                     className="h-11"
+                    autoComplete="username"
                   />
                 </div>
 
@@ -106,6 +107,7 @@ const AdminLogin = () => {
                     required
                     placeholder="Enter your password"
                     className="h-11"
+                    autoComplete="current-password"
                   />
                 </div>
 

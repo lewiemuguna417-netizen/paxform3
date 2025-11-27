@@ -8,6 +8,18 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "0.0.0.0",
     port: Number(process.env.VITE_PORT) || 8080,
+    watch: {
+      // Ignore specific files/directories to prevent file watcher limit errors
+      ignored: [
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/.DS_Store/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/.cache/**",
+        "**/coverage/**",
+      ],
+    },
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {

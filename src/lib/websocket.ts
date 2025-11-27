@@ -60,10 +60,14 @@ class WebSocketService {
     // Convert HTTP(S) URL to WebSocket URL
     const wsUrl = backendUrl.replace('http://', 'ws://').replace('https://', 'wss://');
 
-    this.socket = io(`${wsUrl}/appointments`, {
+    this.socket = io(wsUrl, {
       transports: ['websocket'],
       timeout: 5000,
       forceNew: true,
+      // More lenient reconnection settings for development
+      reconnection: true,
+      reconnectionAttempts: 3, // Reduced from 5
+      reconnectionDelay: 2000, // Increased delay
     });
 
     this.setupEventListeners();

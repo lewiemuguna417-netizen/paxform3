@@ -109,7 +109,7 @@ export const authApi = {
 
   getProfile: async (): Promise<User> => {
     const response = await api.get('/auth/profile');
-    return response.data;
+    return response.data.user;
   },
 };
 
@@ -123,7 +123,7 @@ export interface AppointmentsFilter {
 export const appointmentsApi = {
   create: async (appointmentData: CreateAppointmentRequest): Promise<Appointment> => {
     const response = await api.post('/appointments', appointmentData);
-    return response.data;
+    return response.data.data;
   },
 
   getAll: async (filters?: AppointmentsFilter): Promise<Appointment[]> => {
@@ -131,22 +131,22 @@ export const appointmentsApi = {
     if (filters?.status) params.append('status', filters.status);
     if (filters?.sortBy) params.append('sortBy', filters.sortBy);
     if (filters?.sortOrder) params.append('sortOrder', filters.sortOrder);
-    
+
     const queryString = params.toString();
     const url = queryString ? `/appointments?${queryString}` : '/appointments';
-    
+
     const response = await api.get(url);
-    return response.data;
+    return response.data.data; // Extract the data array from the API response
   },
 
   getById: async (id: string): Promise<Appointment> => {
     const response = await api.get(`/appointments/${id}`);
-    return response.data;
+    return response.data.data;
   },
 
   update: async (id: string, updateData: Partial<Appointment>): Promise<Appointment> => {
     const response = await api.put(`/appointments/${id}`, updateData);
-    return response.data;
+    return response.data.data;
   },
 };
 
@@ -154,12 +154,12 @@ export const appointmentsApi = {
 export const usersApi = {
   getAll: async (): Promise<User[]> => {
     const response = await api.get('/users');
-    return response.data;
+    return response.data.data;
   },
 
   getById: async (id: string): Promise<User> => {
     const response = await api.get(`/users/${id}`);
-    return response.data;
+    return response.data.data;
   },
 
   delete: async (id: string): Promise<void> => {
@@ -169,17 +169,17 @@ export const usersApi = {
   // Admin-specific methods
   createAdmin: async (adminData: { email: string; password: string }): Promise<User> => {
     const response = await api.post('/users/admin', adminData);
-    return response.data;
+    return response.data.data;
   },
 
   promoteToAdmin: async (userId: string): Promise<User> => {
     const response = await api.post('/users/admin/promote', { userId });
-    return response.data;
+    return response.data.data;
   },
 
   getAllAdmins: async (): Promise<User[]> => {
     const response = await api.get('/users/admin/all');
-    return response.data;
+    return response.data.data;
   },
 };
 
